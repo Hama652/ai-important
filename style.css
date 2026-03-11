@@ -1,0 +1,56 @@
+:root{--bg:#0f1720;--card:#0b1220;--muted:#96a0b5;--accent:#6ee7b7;--accent-2:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg),#071021);color:#e6eef6;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial;}
+.container{max-width:1100px;margin:28px auto;padding:20px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.brand{font-weight:700;font-size:1.15rem;color:var(--accent)}
+.search{display:flex;gap:8px}
+.search input{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:inherit;min-width:320px}
+.search button{padding:10px 14px;border-radius:10px;border:none;background:var(--accent-2);color:#fff;cursor:pointer}
+.hero h2{margin:6px 0 12px;font-size:1.05rem;color:#dff7ea}
+.track-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.track-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:10px;border-radius:12px;display:flex;gap:10px;align-items:center}
+.track-card img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.track-info{flex:1;min-width:0}
+.track-title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-sub{font-size:0.85rem;color:var(--muted);margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.btn-preview{padding:8px 10px;border-radius:8px;background:var(--accent);border:none;color:#032;cursor:pointer;margin-left:auto}
+/* list item meta (for results) */
+.track-meta{flex:1;min-width:0}
+.track-row .track-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-row .track-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* hover and transitions to make UI feel modern */
+.track-card, .track-row{transition:transform 0.18s ease, box-shadow 0.18s ease}
+.track-card:hover, .track-row:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+
+/* subtle button styles */
+.btn-preview{box-shadow:0 6px 18px rgba(96,165,250,0.08)}
+.btn-preview:hover{transform:translateY(-2px)}
+.results-area{margin-top:22px}
+.track-list{list-style:none;padding:0;margin:8px 0 40px;display:flex;flex-direction:column;gap:10px}
+.track-row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02)}
+.track-row img{width:56px;height:56px;border-radius:8px}
+.player{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:linear-gradient(180deg,#0b1724,#07121a);padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:14px;width:min(1000px,94%);box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+.player-left{display:flex;align-items:center;gap:12px}
+.p-cover{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.p-meta{min-width:160px}
+.p-title{font-weight:700}
+.p-artist{font-size:0.9rem;color:var(--muted)}
+.controls button{padding:8px 12px;border-radius:8px;border:none;background:rgba(255,255,255,0.03);color:#dff7ea;cursor:pointer;margin:0 6px}
+.controls button svg{width:18px;height:18px;display:block}
+/* modern circular controls */
+.controls button{width:44px;height:44px;border-radius:999px;display:inline-grid;place-items:center;background:rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,23,0.4);transition:transform 0.15s ease,box-shadow 0.15s ease}
+.controls button:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(2,6,23,0.55)}
+.controls button:active{transform:translateY(-1px)}
+.controls #play{width:60px;height:60px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#022;box-shadow:0 10px 30px rgba(96,165,250,0.18)}
+.controls #play svg{width:22px;height:22px}
+.controls button[disabled]{opacity:0.5;cursor:not-allowed}
+.controls button:focus{outline:3px solid rgba(96,165,250,0.12);outline-offset:4px}
+.progress-wrap{width:360px;height:6px;background:rgba(255,255,255,0.03);border-radius:8px;overflow:hidden}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.hidden{display:none}
+.footer{margin-top:28px;color:var(--muted);font-size:0.9rem;text-align:center}
+
+@media (max-width:820px){.search input{min-width:160px}.progress-wrap{width:220px}}
+@media (max-width:520px){.topbar{flex-direction:column;align-items:stretch}.player{flex-direction:column;align-items:flex-start}}

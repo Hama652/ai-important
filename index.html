@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deezer Trends — Mini Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">Deezer Trends</div>
+      <form id="searchForm" class="search">
+        <input id="q" placeholder="Search songs, artists or albums" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <section class="hero">
+      <h2>Trending Now</h2>
+      <div id="trending" class="track-grid"></div>
+    </section>
+
+    <section class="results-area">
+      <h3>Search Results</h3>
+      <ul id="results" class="track-list"></ul>
+    </section>
+
+    <div id="player" class="player hidden">
+      <div class="player-left">
+        <img id="p-cover" class="p-cover" src="" alt="cover">
+        <div class="p-meta">
+          <div id="p-title" class="p-title"></div>
+          <div id="p-artist" class="p-artist"></div>
+        </div>
+      </div>
+      <div class="player-center">
+        <div class="controls">
+          <button id="prev" title="Previous track" aria-label="Previous">
+            <!-- prev icon fallback -->⟨⟨
+          </button>
+          <button id="play" title="Play/Pause" aria-label="Play">
+            <!-- play icon fallback -->▶
+          </button>
+          <button id="next" title="Next track" aria-label="Next">
+            <!-- next icon fallback -->⟩⟩
+          </button>
+        </div>
+        <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+      </div>
+      <audio id="audio"></audio>
+    </div>
+
+    <footer class="footer">Built with Deezer public API • 30s previews</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
